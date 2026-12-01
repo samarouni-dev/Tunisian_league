@@ -1,59 +1,97 @@
-# TunisianLeague
+# ⚽ TunisianLeague
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+> **Le foot tunisien en direct.**
+> Application web de gestion d'un championnat de football tunisien : classement, résultats, pronostics et gestion de la ligue.
 
-## Development server
+![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
 
-To start a local development server, run:
+[Objectif](#-objectif) · [Fonctionnalités](#-fonctionnalités) · [Architecture](#-architecture) · [Technologies](#-technologies-utilisées) · [Installation](#-installation) · [Commandes](#-commandes-utiles) · [Équipe](#-équipe)
+
+---
+
+## 🎯 Objectif
+
+Réunir au même endroit la **gestion d'un championnat** et son **suivi par les supporters**.
+
+---
+
+## ✨ Fonctionnalités
+
+| Espace | Ce qu'il permet |
+|---|---|
+| 🛡️ **Administrateur** | Gestion de la ligue |
+| 🏟️ **Responsable d'équipe** | Gestion de son club |
+| 🌍 **Interface publique** | Consultation du classement et des résultats |
+| 🎯 **Supporters** | Pronostics : *« Devine la journée. Gagne des points. »* |
+
+---
+
+## 🧩 Architecture
+
+```mermaid
+flowchart LR
+    A[Angular<br/>Interface web] -->|API| B[Spring Boot<br/>Back-end]
+    B --> C[(PostgreSQL)]
+    B --> D[(Redis)]
+    B --> E[RabbitMQ]
+```
+
+---
+
+## 🛠️ Technologies utilisées
+
+| Couche | Technologies |
+|---|---|
+| **Front-end** | Angular · TypeScript |
+| **Back-end** | Spring Boot |
+| **Base de données** | PostgreSQL |
+| **Cache** | Redis |
+| **Messagerie** | RabbitMQ |
+
+---
+
+## 🚀 Installation
+
+### Prérequis
+
+- [Node.js](https://nodejs.org/) et [Angular CLI](https://angular.dev/tools/cli)
+- Le back-end Spring Boot lancé, avec PostgreSQL, Redis et RabbitMQ disponibles
+
+### Lancer le front-end
 
 ```bash
+git clone https://github.com/samarouni-dev/Tunisian_league.git
+cd Tunisian_league
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+L'application est disponible sur **http://localhost:4200**
 
-## Code scaffolding
+## 🧰 Commandes utiles
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Commande | Rôle |
+|---|---|
+| `ng serve` | Lance le serveur de développement (rechargement automatique) |
+| `ng build` | Compile le projet dans le dossier `dist/` |
+| `ng test` | Lance les tests unitaires avec [Vitest](https://vitest.dev/) |
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 👥 Équipe
 
-```bash
-ng generate --help
-```
+| Membre | Profil |
+|---|---|
+| **Samar Ouni** | [@samarouni-dev](https://github.com/samarouni-dev) |
+| **Rayen Khlifi** | [@Ryankhlifi](https://github.com/Ryankhlifi) |
+| **Youssef Kanoun** | [@yoyeonn](https://github.com/yoyeonn) |
+| **Yassine Bouchoucha** | — |
 
-## Building
+---
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+*Projet réalisé dans le cadre de nos études en Technologie de l'informatique · ISET Charguia*
